@@ -21,35 +21,35 @@
 
   environment.systemPackages = with pkgs; [
     ## emulation
-    (retroarch.withCores (cores: with cores; [
-      # genesis-plus-gx # sega genesis / megadrive
-      fceumm # nes
-      snes9x # snes
-      # mupen64plus # n64
-      (mupen64plus.overrideAttrs (old: {
-        version = "0-unstable-2026-04-02";
-        src = pkgs.fetchFromGitHub {
-          owner = "libretro";
-          repo = "mupen64plus-libretro-nx";
-          rev = "58b9daf940fb43f09c3984c6a7c730f4b4c24861";
-          hash = "sha256-9d1gbDDK2rOt/a9NNRQVJJmiE+UdohM/yPI5WstNmtA=";
-        };
-        patches = [];
-      }))
-      dosbox# dos
-      # beetle-gba # gba
-      # desmume # nds
-      citra # 3ds
-      pcsx2 # ps2 (lrps2)
-      # fmsx # msx
-      # snes9x2010 # snes (fixed version for netplay)
-      dolphin # gamecube / wii
-      # beetle-psx-hw # ps1 / psx
-      # ppsspp # psp
-      picodrive # SG-1000, SC-3000, Master System/Mark III, Game Gear, Mega Drive/Genesis, Sega/Mega CD, 32X, Pico
-      mrboom # bomberman clone
-      # stella2014 # atari 2600
-    ]))
+    # (retroarch.withCores (cores: with cores; [
+    #   # genesis-plus-gx # sega genesis / megadrive
+    #   fceumm # nes
+    #   snes9x # snes
+    #   # mupen64plus # n64
+    #   (mupen64plus.overrideAttrs (old: {
+    #     version = "0-unstable-2026-04-02";
+    #     src = pkgs.fetchFromGitHub {
+    #       owner = "libretro";
+    #       repo = "mupen64plus-libretro-nx";
+    #       rev = "58b9daf940fb43f09c3984c6a7c730f4b4c24861";
+    #       hash = "sha256-9d1gbDDK2rOt/a9NNRQVJJmiE+UdohM/yPI5WstNmtA=";
+    #     };
+    #     patches = [];
+    #   }))
+    #   dosbox# dos
+    #   # beetle-gba # gba
+    #   # desmume # nds
+    #   citra # 3ds
+    #   pcsx2 # ps2 (lrps2)
+    #   # fmsx # msx
+    #   # snes9x2010 # snes (fixed version for netplay)
+    #   dolphin # gamecube / wii
+    #   # beetle-psx-hw # ps1 / psx
+    #   # ppsspp # psp
+    #   picodrive # SG-1000, SC-3000, Master System/Mark III, Game Gear, Mega Drive/Genesis, Sega/Mega CD, 32X, Pico
+    #   mrboom # bomberman clone
+    #   # stella2014 # atari 2600
+    # ]))
 
     # rpcs3 # ps3
     # pcsx2 # ps2
@@ -63,7 +63,7 @@
     # supermariowar
 
     ## game launchers and compatibility layers
-    lutris
+    # lutris
     # heroic = heroic-2_19.heroic;
 
     mangohud
@@ -135,4 +135,19 @@
       USB_AUTOSUSPEND = 1;
     };
   };
+
+  # services.displayManager.sessionPackages = [
+  #   ((pkgs.writeTextDir "share/wayland-sessions/steam-gamescope.desktop" ''
+  #     [Desktop Entry]
+  #     Name=Steam Big Picture
+  #     Comment=Steam Big Picture through gamescope
+  #     Exec=${pkgs.gamescope}/bin/gamescope -W 1920 -H 1080 -r 60 -e -- ${pkgs.steam}/bin/steam -gamepadui
+  #     Type=Application
+  #     DesktopNames=gamescope
+  #   '').overrideAttrs (oldAttrs: {
+  #     passthru = (oldAttrs.passthru or {}) // {
+  #       providedSessions = [ "steam-gamescope" ];
+  #     };
+  #   }))
+  # ];
 }

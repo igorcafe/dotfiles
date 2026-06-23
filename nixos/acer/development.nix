@@ -2,6 +2,8 @@
 {
 
   environment.systemPackages = with pkgs; [
+    man-pages
+
     ## VCSs
     git
 
@@ -28,8 +30,8 @@
     # pkg-config
     # cmake
     # gnumake
-    ghc
-    haskell-language-server
+    # ghc
+    # haskell-language-server
     # cargo
     # rustc
     # rust-analyzer
@@ -49,7 +51,7 @@
 
     bubblewrap
 
-    distrobox
+    # distrobox
 
     ## mobile tools
     # android-studio
@@ -85,7 +87,7 @@
     binutils
 
     ## game dev
-    godot_4
+    # godot_4
 
     # AI coding tools
     # aider-chat-with-playwright
@@ -105,7 +107,9 @@
 
   services.emacs = {
     enable = true;
-    package = pkgs.emacs-gtk;
+    package = (pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (epkgs: with epkgs; [
+      treesit-grammars.with-all-grammars
+    ]);
     defaultEditor = true;
     startWithGraphical = true;
   };

@@ -53,6 +53,7 @@
     # firefox
 
     ## CLI general utilities
+    acl
     unzip
     unrar
     ncdu
@@ -94,11 +95,11 @@
     # kdePackages.kdeconnect-kde
     # blender
     # transmission_4-qt6
-    bitwarden-desktop
+    # bitwarden-desktop
     wl-clipboard-rs
 
     # xournalpp
-    logseq
+    # logseq
 
     # mermaid-cli
     # gnuplot
@@ -109,7 +110,7 @@
 
     pinentry-qt
     pinentry-emacs
-    # mpv
+    mpv
     # svp
     # yt-dlp
     # activitywatch
