@@ -13,7 +13,9 @@
 (require 'package)
 (package-initialize)
 (setq use-package-always-ensure t)
-(setq package-archives nil)
+(setq package-archives
+      '(("gnu" . "https://elpa.gnu.org/packages/")
+        ("nongnu" . "https://elpa.nongnu.org/nongnu/")))
 
 ;; vim emulation
 (use-package evil
@@ -26,6 +28,7 @@
   (setq evil-want-C-u-scroll t)
   (setq evil-undo-system 'undo-redo)
   (setq evil-emacs-state-modes nil)
+  (setq project-vc-merge-submodules nil)
   (evil-mode 1))
 
 ;; load init.el on startup
@@ -134,7 +137,9 @@
   :config
   (defun my-git-stage-current-file ()
     (interactive)
-    (shell-command (concat "git add " (buffer-file-name)))))
+    (shell-command (concat "git add " (buffer-file-name))))
+
+  (setq vc-git-show-stash 0))
 
 ;; language support and syntax highlighting
 (setq auto-mode-alist
@@ -153,19 +158,13 @@
 (use-package eglot
   :ensure nil
   :defer t
-  :hook ((before-save . my-do-format-on-save)
-	 ((go-ts-mode
-	   js-mode-hook
-	   typescript-ts-mode
-	   tsx-ts-mode
-	   python-ts-mode)
-	  . (lambda () (call-interactively 'eglot))))
+  :hook ((before-save . my-do-format-on-save))
   :init
   (defvar my-format-on-save t)
 
   (defun my-toggle-format-on-save ()
     (interactive)
-    (setq my-format-on-save (not my-format-on-save)))
+    (setq-local my-format-on-save (not my-format-on-save)))
 
   (defun my-do-format-on-save ()
     (interactive)
@@ -220,8 +219,12 @@
           "\\*Async Shell Command\\*"
           "^\\*eldoc"
           "^\\*xref"
+          "^\\*info"
           "^\\*Occur"
           "^\\*SQL:"
+          "^\\*Backtrace"
+          "^\\*vc-"
+          "^magit:"
           "^CAPTURE-"
           help-mode
           compilation-mode))
@@ -231,4 +234,107 @@
   ;; hack since there's no popup keymap and I'm not going to make it
   (add-hook 'popper-open-popup-hook
 	    (lambda ()
-	      (evil-local-set-key 'normal (kbd "q") #'quit-window))))
+	      (evil-local-set-key 'normal (kbd "q") #'quit-window)
+	      (tab-line-mode -1))))
+
+;; move an item in a sequence, swapping its position
+(defun my/seq-move (sequence pos delta)
+  (let* ((new-pos (max 0 (min (+ pos delta) (length sequence))))
+         (filtered (and (/= pos new-pos) (seq-remove-at-position sequence pos)))
+         (item (nth pos sequence)))
+    (if (= pos new-pos)
+        sequence
+      (append
+       (seq-take filtered new-pos)
+       (list item)
+       (seq-drop filtered new-pos)))))
+
+;; tab-line (builtin) - show buffers as tabs
+;; It works per window, showing the recent buffers you opened in that window.
+(use-package tab-line
+  :ensure nil
+  :init
+  (setq tab-line-switch-cycling t)
+  (setq tab-line-new-button-show nil)
+  (setq tab-line-close-button-show nil)
+  (setq tab-line-tab-name-function 'tab-line-tab-name-truncated-buffer)
+  (global-tab-line-mode 1)
+  (bind-key* "C-<tab>" 'tab-line-switch-to-next-tab)
+  (bind-key* "C-S-<iso-lefttab>" 'tab-line-switch-to-prev-tab)
+  (dolist (num (number-sequence 0 9))
+    (eval `(bind-key*
+            ,(format "M-%d" num)
+            (lambda ()
+              (interactive)
+              (let* ((buffers (funcall tab-line-tabs-function))
+                     (idx (if (or (= ,num 0) (>= ,num (length buffers)))
+                              (- (length buffers) 1)
+                            (- ,num 1))))
+                (switch-to-buffer (nth idx buffers)))))))
+
+  (defun my/tab-line-move (window buffer delta)
+    (let* ((buffers (window-parameter window 'tab-line-buffers))
+           (pos (cl-position buffer buffers))
+           (new-buffers (my/seq-move buffers pos delta)))
+      (set-window-parameter window 'tab-line-buffers new-buffers)
+      (set-window-parameter window 'tab-line-cache nil)
+      (with-selected-window window (force-mode-line-update))
+      t))
+
+  (defun my/tab-line-move-left (window buffer)
+    (interactive (list (selected-window) (current-buffer)))
+    (my/tab-line-move window buffer -1))
+
+  (defun my/tab-line-move-right (window buffer)
+    (interactive (list (selected-window) (current-buffer)))
+    (my/tab-line-move window buffer 1))
+
+  (bind-key* "C-x C-h" 'my/tab-line-move-left)
+  (bind-key* "C-x C-l" 'my/tab-line-move-right))
+
+;; ediff (builtin) - diff files, commits, and so on
+(use-package ediff
+  :ensure nil
+  :defer t
+  :config
+  (add-hook 'ediff-after-quit-hook-internal 'winner-undo)
+  (setq ediff-window-setup-function 'ediff-setup-windows-plain
+        ediff-split-window-function 'split-window-horizontally))
+
+;; ;; while i can't get used to vc
+(use-package magit
+  :vc (:url "https://github.com/magit/magit.git"
+	    :lisp-dir "lisp"
+	    :rev :newest)
+  :bind
+  ("C-x g" . magit-status)
+  :config
+  (evil-define-key 'normal magit-section-mode-map
+    (kbd "?") #'magit-dispatch
+    (kbd "TAB") #'magit-section-cycle
+    (kbd "s") #'magit-stage
+    (kbd "u") #'magit-unstage
+    (kbd "x") #'magit-discard
+    (kbd "c") #'magit-commit
+    (kbd "p") #'magit-push
+    ))
+
+;; (eglot '(typescript-ts-mode)
+;;        (project-current t)
+;;        'eglot-lsp-server
+;;        '("deno" "lsp")
+;;        '("typescript"))
+
+;; (when-let* ((project (project-current))
+;; 	    (default-directory (project-root project)))
+;;   (cond
+;;    ((file-exists-p "deno.json")
+;;     ;; use eglot with "deno lsp"
+;;     )
+;;    ((file-exists-p "package.json")
+;;     ;; use eglot with typescript-language-server
+;;     )))
+
+;; (let* ((project (project-current))
+;;        )
+;;   (file-exists-p "init.el"))
