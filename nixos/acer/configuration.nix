@@ -4,7 +4,7 @@
 {
   imports = [
     # AIC8800 USB Wi-Fi adapter driver and firmware
-    ../modules/aic8800.nix
+    # ../modules/aic8800.nix
 
     # games, launchers, graphics, performance tools, custom kernel and power settings
     ./gaming.nix
@@ -73,28 +73,29 @@
 
     # stow
     # ispell
-    telegram-desktop
-    vlc
     # anydesk
     # antimicrox
+
+    telegram-desktop
+    vlc
 
     ## audio/video/image production
     easyeffects
     ffmpeg
-    # musescore
-    # gimp
+    musescore
+    gimp
     # guitarix
     # audacity
     # reaper
     # neural-amp-modeler-lv2
-    # kdePackages.kdenlive
+    kdePackages.kdenlive
     obs-studio
 
     kdePackages.plasma-browser-integration
     kdePackages.kcalc
     # kdePackages.kdeconnect-kde
-    # blender
-    # transmission_4-qt6
+    blender
+    transmission_4-qt
     # bitwarden-desktop
     wl-clipboard-rs
 
@@ -112,7 +113,7 @@
     pinentry-emacs
     mpv
     # svp
-    # yt-dlp
+    yt-dlp
     # activitywatch
     # stremio # disabled because of qtwebengine
     stremio-linux-shell # replacement for above
@@ -130,8 +131,7 @@
     # qemu
 
 
-
-    # nmap
+    nmap
 
 
     # protonvpn-gui
@@ -180,7 +180,7 @@
   services.guix.enable = false;
 
   services.syncthing = {
-    enable = true;
+    enable = false;
     openDefaultPorts = true;
     systemService = true;
     user = "igor";

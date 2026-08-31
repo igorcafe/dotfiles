@@ -21,35 +21,35 @@
 
   environment.systemPackages = with pkgs; [
     ## emulation
-    # (retroarch.withCores (cores: with cores; [
-    #   # genesis-plus-gx # sega genesis / megadrive
-    #   fceumm # nes
-    #   snes9x # snes
-    #   # mupen64plus # n64
-    #   (mupen64plus.overrideAttrs (old: {
-    #     version = "0-unstable-2026-04-02";
-    #     src = pkgs.fetchFromGitHub {
-    #       owner = "libretro";
-    #       repo = "mupen64plus-libretro-nx";
-    #       rev = "58b9daf940fb43f09c3984c6a7c730f4b4c24861";
-    #       hash = "sha256-9d1gbDDK2rOt/a9NNRQVJJmiE+UdohM/yPI5WstNmtA=";
-    #     };
-    #     patches = [];
-    #   }))
-    #   dosbox# dos
-    #   # beetle-gba # gba
-    #   # desmume # nds
-    #   citra # 3ds
-    #   pcsx2 # ps2 (lrps2)
-    #   # fmsx # msx
-    #   # snes9x2010 # snes (fixed version for netplay)
-    #   dolphin # gamecube / wii
-    #   # beetle-psx-hw # ps1 / psx
-    #   # ppsspp # psp
-    #   picodrive # SG-1000, SC-3000, Master System/Mark III, Game Gear, Mega Drive/Genesis, Sega/Mega CD, 32X, Pico
-    #   mrboom # bomberman clone
-    #   # stella2014 # atari 2600
-    # ]))
+    (retroarch.withCores (cores: with cores; [
+      # genesis-plus-gx # sega genesis / megadrive
+      fceumm # nes
+      snes9x # snes
+      # mupen64plus # n64
+      (mupen64plus.overrideAttrs (old: {
+        version = "0-unstable-2026-04-02";
+        src = pkgs.fetchFromGitHub {
+          owner = "libretro";
+          repo = "mupen64plus-libretro-nx";
+          rev = "58b9daf940fb43f09c3984c6a7c730f4b4c24861";
+          hash = "sha256-9d1gbDDK2rOt/a9NNRQVJJmiE+UdohM/yPI5WstNmtA=";
+        };
+        patches = [];
+      }))
+      dosbox# dos
+      # beetle-gba # gba
+      # desmume # nds
+      citra # 3ds
+      pcsx2 # ps2 (lrps2)
+      # fmsx # msx
+      # snes9x2010 # snes (fixed version for netplay)
+      dolphin # gamecube / wii
+      # beetle-psx-hw # ps1 / psx
+      # ppsspp # psp
+      picodrive # SG-1000, SC-3000, Master System/Mark III, Game Gear, Mega Drive/Genesis, Sega/Mega CD, 32X, Pico
+      mrboom # bomberman clone
+      # stella2014 # atari 2600
+    ]))
 
     # rpcs3 # ps3
     # pcsx2 # ps2
@@ -95,7 +95,7 @@
     ];
   };
 
-  services.ananicy.enable = true;
+  # services.ananicy.enable = true;
   services.throttled.enable = true;
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
