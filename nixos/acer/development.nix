@@ -1,7 +1,40 @@
 { pkgs, ... }:
+let
+  androidSdk = pkgs.androidenv.composeAndroidPackages {
+    platformVersions = [ "35" "36" ];
+    buildToolsVersions = [ "35.0.0" "36.0.0" ];
+
+    includeNDK = true;
+    ndkVersions = [ "28.2.13676358" ];
+
+    includeEmulator = true;
+    includeSystemImages = true;
+    systemImageTypes = [ "google_apis" ];
+    abiVersions = [ "x86_64" ];
+
+    extraLicenses = [
+      "android-sdk-preview-license"
+      "android-googletv-license"
+      "android-sdk-arm-dbt-license"
+      "google-gdk-license"
+      "intel-android-extra-license"
+      "intel-android-sysimage-license"
+      "mips-android-sysimage-license"
+      "android-googlexr-license"
+      "microxr-sysimage-license"
+    ];
+  };
+in
 {
+  nixpkgs.config.android_sdk.accept_license = true;
 
   environment.systemPackages = with pkgs; [
+    # work
+    teams-for-linux
+    vscode
+    jdk21
+    lombok
+
     man-pages
 
     ## VCSs
@@ -10,7 +43,7 @@
     ## editors
     vim
     neovim
-    # vscode
+    vscode
 
     ## compilers, LSPs and other tools
     go
@@ -54,10 +87,12 @@
     # distrobox
 
     ## mobile tools
-    # android-studio
-    # flutter
-    # jdk17
-    # gradle
+    android-studio
+    android-tools
+    flutter
+    jdk
+    androidSdk.androidsdk
+
     # (pkgs.androidenv.composeAndroidPackages {
     #   platformVersions = [ "34" "35" "36" ];
     #   buildToolsVersions = [ "28.0.3" "34.0.0" "35.0.0" ];
@@ -112,6 +147,12 @@
     ]);
     defaultEditor = true;
     startWithGraphical = true;
+  };
+
+  environment.variables = {
+    ANDROID_HOME = "${androidSdk.androidsdk}/libexec/android-sdk";
+    ANDROID_SDK_ROOT = "${androidSdk.androidsdk}/libexec/android-sdk";
+    JAVA_HOME = "${pkgs.jdk}";
   };
 
   environment.shellAliases = {

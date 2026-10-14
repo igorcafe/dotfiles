@@ -19,6 +19,9 @@
   nixpkgs.config = {
     allowUnfree = true;
     android_sdk.accept_license = true;
+    permittedInsecurePackages = [
+      "electron-39.8.10"
+    ];
   };
 
   nix = {
@@ -38,10 +41,17 @@
     allowReboot = false;
   };
 
-  users.users.igor = {
-    isNormalUser = true;
-    description = "igor";
-    extraGroups = [ "networkmanager" "wheel" "docker" "jackaudio" "ydotool" ];
+  users.users = {
+    igor = {
+      isNormalUser = true;
+      description = "igor";
+      extraGroups = [ "networkmanager" "wheel" "docker" "jackaudio" "ydotool" ];
+    };
+    sysmanager = {
+      isNormalUser = true;
+      description = "sysmanager";
+      extraGroups = [ "wheel" "docker" ];
+    };
   };
 
   environment.shellAliases = {
@@ -100,7 +110,7 @@
     wl-clipboard-rs
 
     # xournalpp
-    # logseq
+    logseq
 
     # mermaid-cli
     # gnuplot
@@ -201,7 +211,6 @@
   };
 
   services.flatpak.enable = false;
-
 
   users.defaultUserShell = pkgs.zsh;
   programs.zsh = {
@@ -310,6 +319,18 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
+
+  # Habilita mDNS / Avahi
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    publish = {
+      enable = true;
+      addresses = true;
+      workstation = true;
+    };
+    openFirewall = true;
+  };
 
   # List services that you want to enable:
 
