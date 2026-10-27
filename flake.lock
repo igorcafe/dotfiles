@@ -1,12 +1,50 @@
 {
   "nodes": {
+    "netskope": {
+      "inputs": {
+        "nixpkgs": [
+          "netskope-light",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791227116,
+        "narHash": "sha256-zbuS/bb75mT6XzATGprTeBSc4hDmmUpvD/WVpUlY6X4=",
+        "owner": "lcleveland",
+        "repo": "netskope-client",
+        "rev": "632ad51903708645673c41f608926647dcb6a8e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lcleveland",
+        "repo": "netskope-client",
+        "type": "github"
+      }
+    },
+    "netskope-light": {
+      "inputs": {
+        "netskope": "netskope",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./netskope",
+        "type": "path"
+      },
+      "original": {
+        "path": "./netskope",
+        "type": "path"
+      },
+      "parent": []
+    },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1788179007,
-        "narHash": "sha256-hn1oU2rue2SYK8dAr8+WNZWtbsz1S2W5mnHlSEuh3bo=",
+        "lastModified": 1791734076,
+        "narHash": "sha256-i5qk1kLiit98rRbh1AXmWBNT9QXC/y4l5Wk/u5EdpDQ=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "34ab99075ac4f7e40cf037eef32cb1c360bb85e9",
+        "rev": "7fd4004d0511991fff3a0524856a9be09e28c5f0",
         "type": "github"
       },
       "original": {
@@ -18,6 +56,7 @@
     },
     "root": {
       "inputs": {
+        "netskope-light": "netskope-light",
         "nixpkgs": "nixpkgs"
       }
     }

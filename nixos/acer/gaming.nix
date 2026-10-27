@@ -1,26 +1,42 @@
-{ pkgs, lib, ...}:
+{ pkgs, lib, slow, ...}:
+let
+  enableRetroarch = false;
+in
 {
   nixpkgs.overlays = [
-    (final: prev: {
-      retroarch-bare = prev.retroarch-bare.overrideAttrs (old: {
-        version = "master-2026-05-08";
-        src = prev.fetchFromGitHub {
-          owner = "libretro";
-          repo = "RetroArch";
-          rev = "d1c4f72747bc0152a6e4d3b95f4cbeddeef466ab";
-          hash = "sha256-0/ppwZZHqOdigcqqdGwAInXK45dAfsyF5aoLUUYjxjk=";
-        };
-      });
-    })
-    (final: prev: {
-      openldap = prev.openldap.overrideAttrs (_: {
-        doCheck = !prev.stdenv.hostPlatform.isi686;
-      });
-    })
-  ];
+  ] ++ (lib.optional slow 
+         (final: prev: {
+           retroarch-bare = prev.retroarch-bare.overrideAttrs (old: {
+             version = "master-2026-05-08";
+             src = prev.fetchFromGitHub {
+               owner = "libretro";
+               repo = "RetroArch";
+               rev = "d1c4f72747bc0152a6e4d3b95f4cbeddeef466ab";
+               hash = "sha256-0/ppwZZHqOdigcqqdGwAInXK45dAfsyF5aoLUUYjxjk=";
+             };
+           });
+         }));
 
   environment.systemPackages = with pkgs; [
     ## emulation
+
+    # rpcs3 # ps3
+    # pcsx2 # ps2
+
+    vulkan-tools
+    mesa-demos
+
+    ## games
+    # xonotic
+    # clonehero
+    # supermariowar
+
+    ## game launchers and compatibility layers
+    # lutris
+    # heroic = heroic-2_19.heroic;
+
+    mangohud
+  ] ++ (lib.optional slow 
     (retroarch.withCores (cores: with cores; [
       # genesis-plus-gx # sega genesis / megadrive
       fceumm # nes
@@ -49,25 +65,7 @@
       picodrive # SG-1000, SC-3000, Master System/Mark III, Game Gear, Mega Drive/Genesis, Sega/Mega CD, 32X, Pico
       mrboom # bomberman clone
       # stella2014 # atari 2600
-    ]))
-
-    # rpcs3 # ps3
-    # pcsx2 # ps2
-
-    vulkan-tools
-    mesa-demos
-
-    ## games
-    # xonotic
-    # clonehero
-    # supermariowar
-
-    ## game launchers and compatibility layers
-    # lutris
-    # heroic = heroic-2_19.heroic;
-
-    mangohud
-  ];
+    ])));
 
   programs.steam = {
     enable = true;

@@ -31,7 +31,6 @@ in
   environment.systemPackages = with pkgs; [
     # work
     teams-for-linux
-    vscode
     jdk21
     lombok
 
@@ -47,28 +46,10 @@ in
 
     ## compilers, LSPs and other tools
     go
-    delve
     gopls
-    python3
-    pyright
-    # python312Packages.pip
-    # # python312Packages.debugpy
-    deno
-    # nodejs
-    # vue-language-server
-    clang-tools
-    # nixd
-    # nodePackages.typescript-language-server
-    gcc
-    # pkg-config
-    # cmake
-    # gnumake
-    # ghc
-    # haskell-language-server
-    # cargo
-    # rustc
-    # rust-analyzer
     tokei
+    python3
+    gcc
 
     ## dependency management
     # asdf-vm
@@ -86,47 +67,42 @@ in
 
     # distrobox
 
-    ## mobile tools
-    android-studio
-    android-tools
-    flutter
-    jdk
-    androidSdk.androidsdk
-
-    # (pkgs.androidenv.composeAndroidPackages {
-    #   platformVersions = [ "34" "35" "36" ];
-    #   buildToolsVersions = [ "28.0.3" "34.0.0" "35.0.0" ];
-    #   includeEmulator = false;
-    #   includeNDK = true;
-    #   ndkVersions = [ "26.3.11579264" "28.2.13676358" ];
-    #   cmakeVersions = [ "3.22.1" ];
-    #   includeSources = false;
-    #   includeSystemImages = false;
-    #   abiVersions = [ "arm64-v8a" "x86_64" ];
-    #   extraLicenses = [
-    #     "android-googletv-license"
-    #     "android-sdk-arm-dbt-license"
-    #     "android-sdk-license"
-    #     "android-sdk-preview-license"
-    #     "google-gdk-license"
-    #     "intel-android-extra-license"
-    #     "intel-android-sysimage-license"
-    #     "mips-android-sysimage-license"
-    #   ];
-    # }).androidsdk
-
     # gcc
 
     gdb
 
     binutils
 
-    ## game dev
-    # godot_4
-
     # AI coding tools
-    # aider-chat-with-playwright
     opencode
+
+    godot_4
+
+    android-studio
+    android-tools
+    flutter
+    jdk
+    androidSdk.androidsdk
+
+    delve
+    pyright
+    deno
+    clang-tools
+
+    # python312Packages.pip
+    # # python312Packages.debugpy
+    # nodejs
+    # vue-language-server
+    # nixd
+    # nodePackages.typescript-language-server
+    # pkg-config
+    # cmake
+    # gnumake
+    # ghc
+    # haskell-language-server
+    # cargo
+    # rustc
+    # rust-analyzer
   ];
 
   virtualisation.docker = {

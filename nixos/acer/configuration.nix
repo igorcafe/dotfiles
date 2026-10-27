@@ -1,6 +1,6 @@
 # Here remains the config I don't feel like putting in a special file
 
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     # AIC8800 USB Wi-Fi adapter driver and firmware
@@ -14,6 +14,9 @@
 
     # generated hardware config
     ./hardware-configuration.nix
+
+    inputs.netskope-light.nixosModules.default
+    ./netskope-idp.nix
   ];
 
   nixpkgs.config = {
@@ -31,7 +34,7 @@
     ];
     package = pkgs.nixVersions.stable;
     settings = {
-      experimental-features = "nix-command flakes";
+      experimental-features = ["nix-command" "flakes"];
       auto-optimise-store = true;
     };
   };
@@ -125,8 +128,6 @@
     # svp
     yt-dlp
     # activitywatch
-    # stremio # disabled because of qtwebengine
-    stremio-linux-shell # replacement for above
 
     # for exwm
     # scrot
@@ -147,6 +148,9 @@
     # protonvpn-gui
     # logmein-hamachi
     # haguichi
+
+    # stremio # disabled because of qtwebengine
+    stremio-linux-shell # replacement for above
   ];
 
 
@@ -225,7 +229,7 @@
 
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 22 8000 8080 11470 ];
+    allowedTCPPorts = [ 22 8000 8080 11470 8089 ];
     allowedUDPPorts = [ ];
   };
 
@@ -324,6 +328,7 @@
   services.avahi = {
     enable = true;
     nssmdns4 = true;
+    allowInterfaces = ["wlp43s0"];
     publish = {
       enable = true;
       addresses = true;
