@@ -29,6 +29,8 @@ in
   nixpkgs.config.android_sdk.accept_license = true;
 
   environment.systemPackages = with pkgs; [
+    tree-sitter
+
     # work
     teams-for-linux
     jdk21
