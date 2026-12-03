@@ -69,6 +69,10 @@ in
 
   programs.steam = {
     enable = true;
+    extraPackages = with pkgs; [
+      libxtst
+      libvdpau
+    ];
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     gamescopeSession.enable = true;
