@@ -1,8 +1,9 @@
 { pkgs, ... }:
 let
   androidSdk = pkgs.androidenv.composeAndroidPackages {
-    platformVersions = [ "35" "36" ];
+    platformVersions = [ "34" "35" "36" ];
     buildToolsVersions = [ "35.0.0" "36.0.0" ];
+    cmakeVersions = [ "3.22.1" "latest" ];
 
     includeNDK = true;
     ndkVersions = [ "28.2.13676358" ];
