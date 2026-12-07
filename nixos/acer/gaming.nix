@@ -112,6 +112,9 @@ in
   # kernel
   boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
   boot.kernelParams = ["i915.force_probe=46a8"];
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 100;
+  };
 
   security.rtkit.enable = true;
   services.power-profiles-daemon.enable = false;
