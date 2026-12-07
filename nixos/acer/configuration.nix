@@ -15,8 +15,8 @@
     # generated hardware config
     ./hardware-configuration.nix
 
-    inputs.netskope-light.nixosModules.default
-    ./netskope-idp.nix
+    #inputs.netskope-light.nixosModules.default
+    #./netskope-idp.nix
   ];
 
   nixpkgs.config = {

@@ -3,10 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    netskope-light = {
-      url = "path:./netskope";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    #netskope-light = {
+    #  url = "path:./netskope";
+    #  inputs.nixpkgs.follows = "nixpkgs";
+    #};
   };
 
   outputs = { nixpkgs, ... }@inputs: {
