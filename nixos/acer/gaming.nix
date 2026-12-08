@@ -97,29 +97,38 @@ in
     ];
   };
 
-  # services.ananicy.enable = true;
-  services.throttled.enable = true;
+  services.scx-loader = {
+    enable = true;
+    config.default_sched = "scx_lavd";
+  };
+
+  services.ananicy.enable = false;
+  services.throttled.enable = false;
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
 
   zramSwap = {
     enable = true;
-    memoryPercent = 200;
+    memoryPercent = 50;
     swapDevices = 1;
     priority = 32000;
   };
 
   # kernel
   boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
-  boot.kernelParams = ["i915.force_probe=46a8"];
+  boot.kernelParams = [
+    "i915.force_probe=46a8"
+    "preempt=full"
+  ];
   boot.kernel.sysctl = {
-    "vm.swappiness" = 100;
+    "vm.swappiness" = 180;
+    "vm.page-cluster" = 0;
+    "vm.watermark_boost_factor" = 0;
+    "vm.watermark_scale_factor" = 125;
   };
 
   security.rtkit.enable = true;
-  services.power-profiles-daemon.enable = false;
-
-  powerManagement.cpuFreqGovernor = "performance";
+  services.power-profiles-daemon.enable = true;
 
   services.tlp = {
     enable = false;
