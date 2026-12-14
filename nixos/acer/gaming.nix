@@ -109,7 +109,7 @@ in
 
   zramSwap = {
     enable = true;
-    memoryPercent = 50;
+    memoryPercent = 200;
     swapDevices = 1;
     priority = 32000;
   };
